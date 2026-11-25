@@ -1,0 +1,34 @@
+# ==========================================================
+# Android / Gradle
+# ==========================================================
+.gradle/
+.gradle-home/
+build/
+/captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# ==========================================================
+# Node.js / backend
+# ==========================================================
+backend/node_modules/
+backend/.env
+backend/uploads/
+backend/npm-debug.log*
+.npm-cache/
+
+# ==========================================================
+# Perkakas lokal (emulator, cache, screenshot sementara)
+# ==========================================================
+.avd/
+screenshots/tmp-*.png
+*.log
+
+# ==========================================================
+# Android Studio / IntelliJ
+# ==========================================================
+*.hprof
