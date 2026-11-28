@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lokasi file lokal yang boleh dibagikan lewat FileProvider.
+     Semua file ekspor Nongskuy disimpan di getFilesDir()/exports. -->
+<paths>
+    <files-path
+        name="internal_files"
+        path="." />
+    <cache-path
+        name="cache_files"
+        path="." />
+</paths>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Nongskuy</string>
+
+    <!-- Label fitur utama -->
+    <string name="title_login">Masuk</string>
+    <string name="title_register">Daftar Akun</string>
+    <string name="title_home">Beranda</string>
+    <string name="title_cafe">Kafe</string>
+    <string name="title_plan">Nongkrong</string>
+    <string name="title_profile">Profil</string>
+
+    <!-- Pesan umum -->
+    <string name="error_network">Tidak dapat terhubung ke server Nongskuy</string>
+    <string name="error_empty">Belum ada data</string>
+    <string name="action_retry">Coba Lagi</string>
+</resources>
