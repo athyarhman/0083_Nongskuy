@@ -12,6 +12,10 @@ local.properties
 .idea/
 .DS_Store
 
+# Berkas ini dihasilkan otomatis oleh Gradle/Android Studio dan bergantung
+# pada JDK di masing-masing komputer, jadi tidak ikut di-commit.
+gradle/gradle-daemon-jvm.properties
+
 # ==========================================================
 # Node.js / backend
 # ==========================================================
