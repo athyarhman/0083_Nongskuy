@@ -55,6 +55,7 @@ import com.nongskuy.app.ui.components.CafePhoto
 import com.nongskuy.app.ui.components.ChipSelector
 import com.nongskuy.app.ui.components.ConfirmDialog
 import com.nongskuy.app.ui.components.EmptyState
+import com.nongskuy.app.ui.components.genderPreferenceLabel
 import com.nongskuy.app.ui.components.InfoPill
 import com.nongskuy.app.ui.components.LoadingView
 import com.nongskuy.app.ui.components.NongskuyTextField
@@ -63,6 +64,7 @@ import com.nongskuy.app.ui.components.ParticipantItem
 import com.nongskuy.app.ui.components.PrimaryButton
 import com.nongskuy.app.ui.components.SectionHeader
 import com.nongskuy.app.ui.components.StatusBadge
+import com.nongskuy.app.ui.components.statusLabel
 import com.nongskuy.app.ui.components.UserAvatar
 
 /**
@@ -216,7 +218,8 @@ fun PlanDetailScreen(
                             style = MaterialTheme.typography.titleMedium,
                         )
                         Text(
-                            text = "Pembuat rencana • preferensi ${plan.genderPreference}",
+                            text = "Pembuat rencana • preferensi " +
+                                genderPreferenceLabel(plan.genderPreference),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -460,6 +463,7 @@ private fun PlanActions(
                     selected = plan.status,
                     onSelect = { selected -> selected?.let(onStatusChange) },
                     allowClear = false,
+                    labelMapper = { status -> statusLabel(status) },
                 )
             }
 

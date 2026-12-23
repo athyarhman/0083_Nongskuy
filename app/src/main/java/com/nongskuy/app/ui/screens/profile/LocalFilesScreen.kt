@@ -143,7 +143,7 @@ fun LocalFilesScreen(
                     onClick = { viewModel.openFile(entry) },
                     shape = RoundedCornerShape(14.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface,
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                     ),
                 ) {
                     Row(
@@ -162,18 +162,6 @@ fun LocalFilesScreen(
                                 )}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        IconButton(
-                            onClick = {
-                                pendingCopyEntry = entry
-                                copyLauncher.launch(entry.name)
-                            },
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Share,
-                                contentDescription = "Simpan salinan",
-                                modifier = Modifier.size(20.dp),
                             )
                         }
                         IconButton(
@@ -234,7 +222,17 @@ fun LocalFilesScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = viewModel::closeFile) { Text("Tutup") }
+                Row {
+                    TextButton(
+                        onClick = {
+                            pendingCopyEntry = viewingEntry
+                            copyLauncher.launch(viewingEntry.name)
+                        },
+                    ) {
+                        Text("Salin ke folder")
+                    }
+                    TextButton(onClick = viewModel::closeFile) { Text("Tutup") }
+                }
             },
         )
     }

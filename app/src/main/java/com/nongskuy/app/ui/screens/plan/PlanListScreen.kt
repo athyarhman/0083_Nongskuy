@@ -37,6 +37,7 @@ import com.nongskuy.app.ui.components.LoadingView
 import com.nongskuy.app.ui.components.NongskuyTopBar
 import com.nongskuy.app.ui.components.PlanCard
 import com.nongskuy.app.ui.components.SearchField
+import com.nongskuy.app.ui.components.statusLabel
 
 /**
  * Daftar rencana nongkrong.
@@ -87,6 +88,7 @@ fun PlanListScreen(
                 options = HangoutPlan.statuses,
                 selected = state.statusFilter,
                 onSelect = viewModel::onStatusChange,
+                labelMapper = { status -> statusLabel(status) },
             )
             Spacer(Modifier.height(8.dp))
         }

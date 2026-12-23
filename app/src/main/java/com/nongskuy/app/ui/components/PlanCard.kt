@@ -74,16 +74,7 @@ fun PlanCard(
                     val myStatus = plan.myStatus
                     if (myStatus != null) {
                         Spacer(Modifier.height(4.dp))
-                        StatusBadge(
-                            status = myStatus,
-                            label = when (myStatus) {
-                                "HOST" -> "Rencana saya"
-                                "APPROVED" -> "Disetujui"
-                                "PENDING" -> "Menunggu"
-                                "REJECTED" -> "Ditolak"
-                                else -> myStatus
-                            },
-                        )
+                        StatusBadge(status = myStatus)
                     }
                 }
             }

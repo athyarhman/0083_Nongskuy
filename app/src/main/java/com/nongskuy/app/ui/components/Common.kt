@@ -335,6 +335,29 @@ fun SectionHeader(
     }
 }
 
+/** Label bahasa Indonesia untuk nilai status dari server. */
+fun statusLabel(status: String): String = when (status.uppercase()) {
+    "OPEN" -> "Dibuka"
+    "FULL" -> "Penuh"
+    "CANCELLED" -> "Dibatalkan"
+    "COMPLETED" -> "Selesai"
+    "PENDING" -> "Menunggu"
+    "APPROVED" -> "Disetujui"
+    "REJECTED" -> "Ditolak"
+    "LEFT" -> "Keluar"
+    "HOST" -> "Rencana saya"
+    "ADMIN" -> "Admin"
+    "USER" -> "Pengguna"
+    else -> status
+}
+
+/** Label preferensi peserta rencana. */
+fun genderPreferenceLabel(value: String): String = when (value.uppercase()) {
+    "PRIA" -> "Pria"
+    "WANITA" -> "Wanita"
+    else -> "Semua"
+}
+
 /** Label kecil berwarna, dipakai untuk status dan kategori. */
 @Composable
 fun StatusBadge(
@@ -349,7 +372,7 @@ fun StatusBadge(
             .padding(horizontal = 8.dp, vertical = 3.dp),
     ) {
         Text(
-            text = label ?: status,
+            text = label ?: statusLabel(status),
             style = MaterialTheme.typography.labelMedium,
             color = contentColor,
             fontWeight = FontWeight.SemiBold,

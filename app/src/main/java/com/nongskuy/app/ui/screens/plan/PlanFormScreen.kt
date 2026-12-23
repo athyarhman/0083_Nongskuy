@@ -43,6 +43,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nongskuy.app.core.DateTimeUtils
 import com.nongskuy.app.data.model.HangoutPlan
 import com.nongskuy.app.ui.components.ChipSelector
+import com.nongskuy.app.ui.components.genderPreferenceLabel
 import com.nongskuy.app.ui.components.LoadingView
 import com.nongskuy.app.ui.components.NongskuyTextField
 import com.nongskuy.app.ui.components.NongskuyTopBar
@@ -195,13 +196,7 @@ fun PlanFormScreen(
                 selected = state.genderPreference,
                 onSelect = { selected -> selected?.let(viewModel::onGenderPreferenceChange) },
                 allowClear = false,
-                labelMapper = { value ->
-                    when (value) {
-                        HangoutPlan.GENDER_PRIA -> "Pria"
-                        HangoutPlan.GENDER_WANITA -> "Wanita"
-                        else -> "Semua"
-                    }
-                },
+                labelMapper = { value -> genderPreferenceLabel(value) },
             )
 
             Spacer(Modifier.height(14.dp))
