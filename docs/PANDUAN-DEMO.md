@@ -168,7 +168,7 @@ seluruh refresh token pengguna.
 | --- | --- |
 | Server belum jalan | Jalankan `cd backend; npm start`, cek `http://localhost:3000/api/health` |
 | Data berubah/hilang | `cd backend; npm run db:seed` |
-| Aplikasi tidak bisa konek | Pastikan `API_BASE_URL` = `http://10.0.2.2:3000/api/` (emulator) |
+| Aplikasi tidak bisa konek | Bila `10.0.2.2` diblokir Windows Firewall: jalankan `adb reverse tcp:3000 tcp:3000`, lalu build dengan `-PapiBaseUrl=http://127.0.0.1:3000/api/` |
 | Lokasi tidak terdeteksi | Emulator: Extended Controls → Location → Set Location `-7.7956, 110.3695` |
 | Emulator lambat | Tutup aplikasi lain; emulator ini memakai image Google Play (RAM 4 GB) |
 | Upload foto gagal | Folder `backend/uploads` harus dapat ditulis |

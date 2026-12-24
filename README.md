@@ -215,6 +215,21 @@ Untuk perangkat fisik, bangun dengan alamat IP komputer:
 ./gradlew assembleDebug -PapiBaseUrl=http://192.168.1.10:3000/api/
 ```
 
+#### Bila emulator tidak bisa menghubungi `10.0.2.2`
+
+Pada sebagian komputer, Windows Firewall memblokir koneksi masuk ke port 3000 sehingga
+emulator tidak dapat menjangkau `10.0.2.2:3000`. Ada dua cara mengatasinya:
+
+1. **Izinkan port 3000 di Windows Firewall** (paling permanen), atau
+2. **Pakai penerusan port adb** (tanpa mengubah firewall):
+
+```powershell
+adb reverse tcp:3000 tcp:3000
+./gradlew assembleDebug -PapiBaseUrl=http://127.0.0.1:3000/api/
+```
+
+Cara kedua sudah diuji dan dipakai saat pengujian aplikasi pada dokumen ini.
+
 ### 7.4 Akun demo
 
 | Peran | Email | Password |
@@ -249,21 +264,22 @@ ganda, statistik admin, CRUD pengguna, dan validasi input.
 
 ## 9. Tangkapan Layar
 
-Tambahkan tangkapan layar pada folder `screenshots/` lalu sesuaikan tautan berikut.
+Seluruh tangkapan layar diambil dari emulator Android 17 (API 37) saat aplikasi terhubung
+ke REST API dan PostgreSQL yang berjalan lokal.
 
 | Layar | Berkas |
 | --- | --- |
-| Login | `screenshots/01-login.png` |
-| Beranda (kafe terdekat) | `screenshots/02-home.png` |
-| Daftar kafe + pencarian | `screenshots/03-cafe-list.png` |
-| Detail kafe + ulasan | `screenshots/04-cafe-detail.png` |
-| Daftar rencana nongkrong | `screenshots/05-plan-list.png` |
-| Detail rencana + peserta | `screenshots/06-plan-detail.png` |
-| Form rencana | `screenshots/07-plan-form.png` |
-| Profil | `screenshots/08-profile.png` |
-| File lokal | `screenshots/09-local-files.png` |
-| Dasbor admin | `screenshots/10-admin.png` |
-| Kelola pengguna | `screenshots/11-admin-users.png` |
+| Login (akun demo) | [`screenshots/01-login.png`](screenshots/01-login.png) |
+| Beranda — kafe terdekat | [`screenshots/02-home.png`](screenshots/02-home.png) |
+| Daftar kafe + pencarian & filter | [`screenshots/03-cafe-list.png`](screenshots/03-cafe-list.png) |
+| Detail kafe + ulasan | [`screenshots/04-cafe-detail.png`](screenshots/04-cafe-detail.png) |
+| Daftar rencana nongkrong | [`screenshots/05-plan-list.png`](screenshots/05-plan-list.png) |
+| Detail rencana + peserta + ekspor file | [`screenshots/06-plan-detail.png`](screenshots/06-plan-detail.png) |
+| Form buat rencana | [`screenshots/07-plan-form.png`](screenshots/07-plan-form.png) |
+| Profil pengguna | [`screenshots/08-profile.png`](screenshots/08-profile.png) |
+| File lokal (baca/bagikan/hapus) | [`screenshots/09-local-files.png`](screenshots/09-local-files.png) |
+| Dasbor admin | [`screenshots/10-admin.png`](screenshots/10-admin.png) |
+| Kelola pengguna | [`screenshots/11-admin-users.png`](screenshots/11-admin-users.png) |
 
 ---
 
