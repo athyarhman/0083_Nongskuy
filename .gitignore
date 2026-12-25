@@ -29,6 +29,7 @@ backend/npm-debug.log*
 # Perkakas lokal (emulator, cache, screenshot sementara)
 # ==========================================================
 .avd/
+.kotlin/
 screenshots/tmp-*.png
 *.log
 
