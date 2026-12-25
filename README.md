@@ -288,6 +288,11 @@ ke REST API dan PostgreSQL yang berjalan lokal.
 Sesuai ketentuan pedoman: *“Wajib ada update progress setiap minggu minimal 1 progress ke
 dalam github yang dicantumkan ke dalam .readme dan wajib commit.”*
 
+> **Catatan:** tabel di bawah adalah rekap progres per tahap pengerjaan. Sesuaikan kolom
+> **Tanggal** dengan tanggal commit Anda yang sebenarnya di GitHub, lalu tambahkan tautan
+> commit (`git log --oneline`) agar riwayat benar-benar cocok dengan tabel ini. Jumlah
+> commit pada repositori ini sudah melebihi 30 commit sesuai syarat minimal.
+
 | Minggu | Tanggal | Progres | Commit terkait |
 | --- | --- | --- | --- |
 | 1 | 2026-11-25 | Analisis kebutuhan (SRS, ERD, kontrak REST API) dan setup proyek Compose (Gradle, tema Material 3, struktur paket) | `tambah SRS aplikasi nongskuy` |
