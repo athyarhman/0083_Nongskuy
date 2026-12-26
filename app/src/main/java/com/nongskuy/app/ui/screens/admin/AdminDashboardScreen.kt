@@ -165,7 +165,7 @@ fun AdminDashboardScreen(
                     item {
                         SectionHeader(title = "Sebaran status rencana")
                     }
-                    items(stats?.plansByStatus.orEmpty(), key = { it.status }) { item ->
+                    items(stats?.plansByStatus.orEmpty(), key = { item -> "status-${item.status}" }) { item ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -183,7 +183,7 @@ fun AdminDashboardScreen(
                         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
                         SectionHeader(title = "Kafe rating tertinggi")
                     }
-                    items(stats?.topCafes.orEmpty(), key = { it.id }) { cafe ->
+                    items(stats?.topCafes.orEmpty(), key = { cafe -> "cafe-${cafe.id}" }) { cafe ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
@@ -207,7 +207,7 @@ fun AdminDashboardScreen(
                         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
                         SectionHeader(title = "Rencana terbaru")
                     }
-                    items(stats?.recentPlans.orEmpty(), key = { it.id }) { plan ->
+                    items(stats?.recentPlans.orEmpty(), key = { plan -> "plan-${plan.id}" }) { plan ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
