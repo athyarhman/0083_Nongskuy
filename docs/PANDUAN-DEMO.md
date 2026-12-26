@@ -168,8 +168,8 @@ seluruh refresh token pengguna.
 | --- | --- |
 | Server belum jalan | Jalankan `cd backend; npm start`, cek `http://localhost:3000/api/health` |
 | Data berubah/hilang | `cd backend; npm run db:seed` |
-| Aplikasi tidak bisa konek | Bila `10.0.2.2` diblokir Windows Firewall: jalankan `adb reverse tcp:3000 tcp:3000`, lalu build dengan `-PapiBaseUrl=http://127.0.0.1:3000/api/` |
+| Login gagal / “Server tidak merespons” | 1) Pastikan backend hidup. 2) Pastikan emulator menyala sebelum menekan Run agar Gradle mencetak `[nongskuy] adb reverse tcp:3000 aktif`. 3) Bila perlu jalankan manual `adb reverse tcp:3000 tcp:3000` lalu Run lagi. 4) Alamat API yang dipakai aplikasi tertera di bagian bawah halaman login. |
 | Lokasi tidak terdeteksi | Emulator: Extended Controls → Location → Set Location `-7.7956, 110.3695` |
-| Emulator lambat | Tutup aplikasi lain; emulator ini memakai image Google Play (RAM 4 GB) |
+| Emulator lambat | Tutup aplikasi lain; beri RAM emulator minimal 2 GB |
+| Foto kafe tidak muncul | Emulator tanpa internet akan menampilkan ikon pengganti; data lain tetap normal |
 | Upload foto gagal | Folder `backend/uploads` harus dapat ditulis |
-| Mikrofon/kamera tidak ada | Tidak dipakai pada fitur wajib |

@@ -67,15 +67,17 @@ object SafeApiCall {
         }
 
         is UnknownHostException -> ApiResult.Failure(
-            "Tidak dapat menghubungi server. Pastikan backend Nongskuy sudah berjalan.",
+            "Server Nongskuy tidak ditemukan. Pastikan backend sudah berjalan " +
+                "(cd backend, lalu npm start) dan alamat API benar.",
         )
 
         is SocketTimeoutException -> ApiResult.Failure(
-            "Koneksi ke server terlalu lama. Periksa jaringan lalu coba lagi.",
+            "Server tidak merespons dalam batas waktu. Pastikan backend berjalan di port 3000 " +
+                "dan dapat dijangkau dari emulator/perangkat.",
         )
 
         is IOException -> ApiResult.Failure(
-            "Koneksi internet bermasalah. Periksa jaringan lalu coba lagi.",
+            "Koneksi ke server gagal. Periksa apakah backend berjalan dan jaringan tersedia.",
         )
 
         else -> ApiResult.Failure(

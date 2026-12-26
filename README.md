@@ -205,30 +205,36 @@ npm run smoke-test        # 40 pemeriksaan otomatis seluruh endpoint
 
 ### 7.3 Menjalankan aplikasi Android
 
-1. Buka folder proyek di Android Studio dan tunggu Gradle sync.
-2. Pastikan backend berjalan.
-3. Jalankan `app` pada emulator (alamat API bawaan `http://10.0.2.2:3000/api/`).
+1. Pastikan backend berjalan (`npm start` di folder `backend`) — biarkan terminalnya terbuka.
+2. Pastikan emulator sudah menyala di Android Studio.
+3. Tekan **Run ▶** pada konfigurasi `app`.
 
-Untuk perangkat fisik, bangun dengan alamat IP komputer:
+Tidak ada langkah tambahan. Saat build, Gradle otomatis menjalankan task
+`adbReverseBackend` yang meneruskan port 3000 emulator ke komputer:
+
+```
+[nongskuy] adb reverse tcp:3000 aktif untuk emulator-5554
+```
+
+Karena itu alamat API bawaan aplikasi adalah `http://127.0.0.1:3000/api/` dan tidak
+bergantung pada aturan Windows Firewall.
+
+> **Bila baris `[nongskuy]` tidak muncul** atau tertulis *“Tidak ada emulator/perangkat
+> aktif”*, jalankan emulator lebih dulu lalu tekan Run lagi. Bisa juga dijalankan manual:
+> `adb reverse tcp:3000 tcp:3000`.
+
+#### Memakai alamat lain (opsional)
+
+Masih didukung bila ingin memakai alamat emulator standar atau IP komputer (mis. untuk
+perangkat fisik):
 
 ```bash
+./gradlew assembleDebug -PapiBaseUrl=http://10.0.2.2:3000/api/
 ./gradlew assembleDebug -PapiBaseUrl=http://192.168.1.10:3000/api/
 ```
 
-#### Bila emulator tidak bisa menghubungi `10.0.2.2`
-
-Pada sebagian komputer, Windows Firewall memblokir koneksi masuk ke port 3000 sehingga
-emulator tidak dapat menjangkau `10.0.2.2:3000`. Ada dua cara mengatasinya:
-
-1. **Izinkan port 3000 di Windows Firewall** (paling permanen), atau
-2. **Pakai penerusan port adb** (tanpa mengubah firewall):
-
-```powershell
-adb reverse tcp:3000 tcp:3000
-./gradlew assembleDebug -PapiBaseUrl=http://127.0.0.1:3000/api/
-```
-
-Cara kedua sudah diuji dan dipakai saat pengujian aplikasi pada dokumen ini.
+Untuk perangkat fisik, alamat IP komputer juga harus diizinkan di Windows Firewall
+(port TCP 3000).
 
 ### 7.4 Akun demo
 

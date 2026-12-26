@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nongskuy.app.BuildConfig
 import com.nongskuy.app.ui.components.NongskuyTextField
 import com.nongskuy.app.ui.components.PrimaryButton
 
@@ -171,6 +172,19 @@ fun LoginScreen(
                 role = "Admin",
                 account = "admin@nongskuy.id / Admin123",
                 onClick = viewModel::fillAdminAccount,
+            )
+
+            Spacer(Modifier.height(24.dp))
+
+            Text(
+                text = "Server API: ${BuildConfig.API_BASE_URL}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = "Pastikan backend Nongskuy berjalan (npm start di folder backend).",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
             Spacer(Modifier.height(24.dp))

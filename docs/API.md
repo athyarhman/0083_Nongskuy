@@ -7,7 +7,8 @@ melalui library HTTP (Retrofit/OkHttp).
 
 | Item | Nilai |
 | --- | --- |
-| Base URL (emulator Android) | `http://10.0.2.2:3000/api` |
+| Base URL bawaan aplikasi Android | `http://127.0.0.1:3000/api` (diteruskan ke komputer dengan `adb reverse tcp:3000 tcp:3000`, dijalankan otomatis oleh Gradle saat build) |
+| Base URL alternatif emulator | `http://10.0.2.2:3000/api` (pakai `-PapiBaseUrl=http://10.0.2.2:3000/api/` bila tidak memakai adb reverse) |
 | Base URL (Postman / browser) | `http://localhost:3000/api` |
 | Format data | JSON (`Content-Type: application/json`) |
 | Autentikasi | JWT access token pada header `Authorization: Bearer <token>` |
