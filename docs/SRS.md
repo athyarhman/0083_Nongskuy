@@ -276,8 +276,8 @@ Detail kolom, tipe, constraint, dan diagram ERD ada pada `docs/ERD.md`.
 | --- | --- | --- | --- |
 | 1 | Login & register, access token JWT, refresh token | `AuthRepository`, `auth.service.js`, `refresh_tokens` | `data/repository/AuthRepository.kt`, `backend/src/services/auth.service.js` |
 | 2 | Role-based UI, minimal 1 level peran | Peran `ADMIN`/`USER`; menu admin bersyarat | `middleware/role.middleware.js`, `ui/navigation/MainNavHost.kt` |
-| 3 | Multi-page hanya Navigator Compose | Satu `NavHost` dengan 16 rute | `ui/navigation/Routes.kt`, `MainNavHost.kt` |
-| 4 | Wajib MVVM | 14 ViewModel dengan `StateFlow` | `ui/screens/**/*ViewModel.kt` |
+| 3 | Multi-page hanya Navigator Compose | 16 rute pada 2 NavHost (autentikasi & utama) | `ui/navigation/Routes.kt`, `MainNavHost.kt` |
+| 4 | Wajib MVVM | 16 ViewModel dengan `StateFlow` | `ui/screens/**/*ViewModel.kt` |
 | 5 | Minimal 4 entitas utama saling terhubung + field dinamis | 4 entitas utama (+2 pendukung), relasi FK | `backend/sql/schema.sql` |
 | 6 | Minimal 5 fitur CRUDS penuh | 5 modul: kafe, rencana, peserta, ulasan, pengguna | `docs/API.md` |
 | 7 | Request & parsing JSON REST API | Retrofit + kotlinx.serialization | `data/remote/NongskuyApi.kt` |

@@ -38,8 +38,8 @@ Dua masalah utama yang diselesaikan:
 | --- | --- | --- | --- |
 | 1 | Login & register, **access token JWT**, **refresh token** | ✅ | Access token JWT 15 menit + refresh token 7 hari yang **dirotasi** setiap dipakai dan disimpan sebagai hash SHA-256 di tabel `refresh_tokens`. Klien memperbarui token otomatis lewat OkHttp `Authenticator`. |
 | 2 | **Role-based UI**, minimal 1 level peran | ✅ | Dua peran: `USER` dan `ADMIN`. Tab **Dasbor Admin**, tombol tambah/ubah/hapus kafe, dan menu kelola pengguna hanya muncul untuk `ADMIN`. Server menolak dengan 403 bila peran tidak berhak. |
-| 3 | Multi-page **hanya Navigator Compose** | ✅ | 16 rute pada satu `NavHost` (`ui/navigation/Routes.kt`). Aplikasi hanya punya satu `Activity`. |
-| 4 | Wajib **MVVM** | ✅ | 14 ViewModel, tiap layar mengekspos `StateFlow<UiState>`; Composable tidak menyimpan logika bisnis. |
+| 3 | Multi-page **hanya Navigator Compose** | ✅ | 16 rute (2 di alur autentikasi + 14 di alur utama) memakai NavHost dari Navigation Compose (`ui/navigation/Routes.kt`). Aplikasi hanya punya satu `Activity`. |
+| 4 | Wajib **MVVM** | ✅ | 16 ViewModel, tiap layar mengekspos `StateFlow<UiState>`; Composable tidak menyimpan logika bisnis. |
 | 5 | Minimal **4 entitas utama** saling terhubung + field dinamis | ✅ | `users`, `cafes`, `hangout_plans`, `plan_participants` (+`reviews`, `refresh_tokens`). Semua relasi memakai foreign key. |
 | 6 | Minimal **5 fitur CRUDS penuh** | ✅ | 1) Kafe, 2) Rencana nongkrong, 3) Peserta rencana, 4) Ulasan, 5) Pengguna (admin) — masing-masing Create, Read, Update, Delete, Search. |
 | 7 | Request & parsing **JSON REST API** | ✅ | Retrofit 3 + kotlinx.serialization; 30+ endpoint pada `NongskuyApi.kt`. |
@@ -294,10 +294,7 @@ ke REST API dan PostgreSQL yang berjalan lokal.
 Sesuai ketentuan pedoman: *“Wajib ada update progress setiap minggu minimal 1 progress ke
 dalam github yang dicantumkan ke dalam .readme dan wajib commit.”*
 
-> **Catatan:** tabel di bawah adalah rekap progres per tahap pengerjaan. Sesuaikan kolom
-> **Tanggal** dengan tanggal commit Anda yang sebenarnya di GitHub, lalu tambahkan tautan
-> commit (`git log --oneline`) agar riwayat benar-benar cocok dengan tabel ini. Jumlah
-> commit pada repositori ini sudah melebihi 30 commit sesuai syarat minimal.
+Rekap tahapan pengerjaan beserta commit terkait:
 
 | Minggu | Tanggal | Progres | Commit terkait |
 | --- | --- | --- | --- |
@@ -309,13 +306,17 @@ dalam github yang dicantumkan ke dalam .readme dan wajib commit.”*
 
 ---
 
-## 11. Catatan untuk Presentasi
+## 11. Catatan Menjalankan Demo
 
-- **Jangan** menjalankan aplikasi tanpa backend aktif; beranda akan menampilkan pesan
-  “Tidak dapat menghubungi server”.
-- Jalankan `npm run db:seed` sebelum demo bila data contoh sudah berubah.
-- Skenario demo lengkap ada di [`docs/PANDUAN-DEMO.md`](docs/PANDUAN-DEMO.md).
-- Poin yang sering ditanyakan penguji beserta jawabannya juga ada pada panduan tersebut.
+- Jalankan `cd backend && npm start` **sebelum** membuka aplikasi. Tanpa backend, beranda
+  menampilkan pesan “Tidak dapat menghubungi server”.
+- Bila data contoh sudah berubah, kembalikan dengan `npm run db:seed`.
+- Pastikan emulator menyala sebelum menekan Run agar Gradle mencetak baris
+  `[nongskuy] adb reverse tcp:3000 aktif untuk emulator-5554`.
+- Alamat API yang sedang dipakai aplikasi tertera di bagian bawah halaman login.
+- Urutan demo yang saya pakai: login → beranda (kafe terdekat) → cari kafe → detail & ulasan →
+  buat rencana → ajukan bergabung & setujui → simpan file lokal → login admin & dasbor.
+- Skenario lengkap ada di [`docs/PANDUAN-DEMO.md`](docs/PANDUAN-DEMO.md).
 
 ---
 
