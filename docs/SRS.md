@@ -178,6 +178,13 @@ Setiap kebutuhan diberi kode `FR-xx`. Prioritas: **W** (wajib), **S** (sebaiknya
 | FR-42 | Aplikasi dapat **menyimpan** ringkasan rencana nongkrong menjadi berkas teks di penyimpanan internal (`files/exports`). | W |
 | FR-43 | Aplikasi dapat **membaca kembali** berkas tersebut, menampilkan isinya, membagikannya, menyalinnya ke folder pilihan pengguna (Storage Access Framework), dan menghapusnya. | W |
 
+### 3.9 Pencarian Data Pendukung (CRUDS)
+
+| Kode | Kebutuhan | Prioritas |
+| --- | --- | --- |
+| FR-44 | Host/admin dapat mencari peserta rencana berdasarkan nama, email, atau catatan (fitur *Search*); pengguna non-host tetap hanya menerima peserta `APPROVED` yang cocok. | W |
+| FR-45 | Pengguna dapat mencari ulasan berdasarkan komentar atau nama pengulas di detail kafe, serta berdasarkan nama kafe atau komentar di halaman "Ulasan Saya" (fitur *Search*). | W |
+
 ---
 
 ## 4. Kebutuhan Non-Fungsional
@@ -279,7 +286,7 @@ Detail kolom, tipe, constraint, dan diagram ERD ada pada `docs/ERD.md`.
 | 3 | Multi-page hanya Navigator Compose | 16 rute pada 2 NavHost (autentikasi & utama) | `ui/navigation/Routes.kt`, `MainNavHost.kt` |
 | 4 | Wajib MVVM | 16 ViewModel dengan `StateFlow` | `ui/screens/**/*ViewModel.kt` |
 | 5 | Minimal 4 entitas utama saling terhubung + field dinamis | 4 entitas utama (+2 pendukung), relasi FK | `backend/sql/schema.sql` |
-| 6 | Minimal 5 fitur CRUDS penuh | 5 modul: kafe, rencana, peserta, ulasan, pengguna | `docs/API.md` |
+| 6 | Minimal 5 fitur CRUDS penuh | 5 modul: kafe, rencana, peserta, ulasan, pengguna (masing-masing Create, Read, Update, Delete, Search) | `docs/API.md` |
 | 7 | Request & parsing JSON REST API | Retrofit + kotlinx.serialization | `data/remote/NongskuyApi.kt` |
 | 8 | Database minimal MySQL (Postgres diizinkan) | PostgreSQL 18 | `backend/sql/schema.sql` |
 | 9 | Simpan & baca file lokal | Ekspor rencana ke `files/exports`, baca/bagikan/salin/hapus | `data/local/LocalFileRepository.kt`, `ui/screens/profile/LocalFilesScreen.kt` |
@@ -301,6 +308,8 @@ Detail kolom, tipe, constraint, dan diagram ERD ada pada `docs/ERD.md`.
 | FR-32 … FR-35 | `CafeDetailViewModel`, `MyReviewsViewModel`, `review.routes.js` |
 | FR-36 … FR-39 | `CafeFormViewModel`, `AdminDashboardViewModel`, `UserManagementViewModel`, `user.routes.js`, `stats.routes.js` |
 | FR-40 … FR-43 | `ProfileEditViewModel`, `AuthRepository.uploadAvatar`, `LocalFileRepository`, `LocalFilesScreen` |
+| FR-44 | `PlanDetailViewModel`, `plan.routes.js` (pencarian peserta) |
+| FR-45 | `CafeDetailViewModel`, `MyReviewsViewModel`, `cafe.routes.js`, `review.routes.js` (pencarian ulasan) |
 
 ---
 
@@ -309,5 +318,5 @@ Detail kolom, tipe, constraint, dan diagram ERD ada pada `docs/ERD.md`.
 | Jenis | Alat | Cakupan |
 | --- | --- | --- |
 | Unit test klien | JUnit 4 (`./gradlew testDebugUnitTest`) | `Validators` (email, password, koordinat, peserta), `Coordinates` (Haversine) |
-| Uji integrasi API | `npm run smoke-test` | 40 pemeriksaan: autentikasi, rotasi refresh token, otorisasi peran, CRUDS lima modul, paginasi, validasi |
+| Uji integrasi API | `npm run smoke-test` | 45 pemeriksaan: autentikasi, rotasi refresh token, otorisasi peran, CRUDS lima modul (termasuk pencarian peserta & ulasan), paginasi, validasi |
 | Uji manual | Emulator Android 37 | Alur login → beranda (kafe terdekat) → detail kafe → buat rencana → ajukan bergabung → setujui → ulasan → ekspor file |

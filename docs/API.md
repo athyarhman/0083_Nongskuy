@@ -1064,7 +1064,7 @@ status tersendiri: `PENDING` (mengajukan), `APPROVED` (disetujui), `REJECTED` (d
 
 | Method | Path | Akses | Ringkasan |
 | --- | --- | --- | --- |
-| GET | `/plans/:id/participants` | Login | Daftar peserta (host melihat semua, pengguna lain hanya `APPROVED`). |
+| GET | `/plans/:id/participants` | Login | Daftar peserta (host melihat semua, pengguna lain hanya `APPROVED`); mendukung pencarian `q`. |
 | POST | `/plans/:id/participants` | Login | Ajukan diri bergabung. |
 | PATCH | `/plans/:id/participants/:participantId` | Host / Admin | Setujui atau tolak pengaju. |
 | DELETE | `/plans/:id/participants/:participantId` | Peserta sendiri / Host / Admin | Keluarkan peserta (atau keluar sendiri). |
@@ -1072,7 +1072,10 @@ status tersendiri: `PENDING` (mengajukan), `APPROVED` (disetujui), `REJECTED` (d
 #### GET /plans/:id/participants
 
 **Akses:** Login
-**Query parameter:** tidak ada (tanpa paginasi).
+
+| Query | Tipe | Default | Keterangan |
+| --- | --- | --- | --- |
+| `q` | string | — | Cari pada nama peserta, email, atau catatan pengajuan. |
 
 **Contoh respons (200) — dilihat host:**
 
@@ -1123,6 +1126,8 @@ status tersendiri: `PENDING` (mengajukan), `APPROVED` (disetujui), `REJECTED` (d
 - `meta.canManage` = `true` bila pemohon host rencana atau `ADMIN`. Bila `false`, server hanya
   mengembalikan peserta `APPROVED` (permintaan `PENDING` disembunyikan dari pengguna lain).
 - Urutan: `PENDING` lebih dulu, lalu berdasarkan `joined_at` paling lama.
+- Pencarian `q` tidak membedakan huruf besar/kecil dan tidak mengubah hak akses: pengguna
+  non-host tetap hanya menerima peserta `APPROVED` yang cocok.
 - `planTitle`, `planScheduledAt`, dan `cafeName` bernilai `null` pada endpoint ini karena query
   hanya menggabungkan tabel `users`; field tersebut disediakan model untuk pemakaian lain.
 - Rencana tidak ada → `404`; tanpa token → `401`.
@@ -1255,7 +1260,7 @@ Ulasan per kafe. Satu pengguna hanya boleh punya **satu** ulasan untuk satu kafe
 
 | Method | Path | Akses | Ringkasan |
 | --- | --- | --- | --- |
-| GET | `/reviews/me` | Login | Semua ulasan milik pengguna login. |
+| GET | `/reviews/me` | Login | Semua ulasan milik pengguna login; mendukung pencarian `q` (nama kafe / komentar). |
 | PUT | `/reviews/:id` | Pemilik ulasan / Admin | Ubah rating & komentar. |
 | DELETE | `/reviews/:id` | Pemilik ulasan / Admin | Hapus ulasan. |
 
@@ -1267,6 +1272,7 @@ Ulasan per kafe. Satu pengguna hanya boleh punya **satu** ulasan untuk satu kafe
 | --- | --- | --- | --- |
 | `page` | int | `1` | Minimal 1, maksimal 10.000. |
 | `limit` | int | `20` | 1–100. |
+| `q` | string | — | Cari pada nama kafe **atau** komentar ulasan. |
 
 **Contoh respons (200):**
 
@@ -1300,7 +1306,8 @@ Ulasan per kafe. Satu pengguna hanya boleh punya **satu** ulasan untuk satu kafe
 }
 ```
 
-**Catatan:** hanya ulasan milik `req.user.id`; diurutkan dari yang terbaru.
+**Catatan:** hanya ulasan milik `req.user.id`; diurutkan dari yang terbaru. Bila `q` diisi,
+`meta.total` mengikuti jumlah hasil pencarian.
 
 #### PUT /reviews/:id
 

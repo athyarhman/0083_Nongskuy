@@ -41,7 +41,7 @@ Dua masalah utama yang diselesaikan:
 | 3 | Multi-page **hanya Navigator Compose** | ✅ | 16 rute (2 di alur autentikasi + 14 di alur utama) memakai NavHost dari Navigation Compose (`ui/navigation/Routes.kt`). Aplikasi hanya punya satu `Activity`. |
 | 4 | Wajib **MVVM** | ✅ | 16 ViewModel, tiap layar mengekspos `StateFlow<UiState>`; Composable tidak menyimpan logika bisnis. |
 | 5 | Minimal **4 entitas utama** saling terhubung + field dinamis | ✅ | `users`, `cafes`, `hangout_plans`, `plan_participants` (+`reviews`, `refresh_tokens`). Semua relasi memakai foreign key. |
-| 6 | Minimal **5 fitur CRUDS penuh** | ✅ | 1) Kafe, 2) Rencana nongkrong, 3) Peserta rencana, 4) Ulasan, 5) Pengguna (admin) — masing-masing Create, Read, Update, Delete, Search. |
+| 6 | Minimal **5 fitur CRUDS penuh** | ✅ | 1) Kafe, 2) Rencana nongkrong, 3) Peserta rencana (cari nama/email/catatan), 4) Ulasan (cari komentar/nama pengulas di detail kafe & nama kafe/komentar di Ulasan Saya), 5) Pengguna (admin) — masing-masing Create, Read, Update, Delete, Search. |
 | 7 | Request & parsing **JSON REST API** | ✅ | Retrofit 3 + kotlinx.serialization; 30+ endpoint pada `NongskuyApi.kt`. |
 | 8 | Database minimal MySQL (Postgres/Cloud diizinkan) | ✅ | PostgreSQL 18, 6 tabel, index, CHECK constraint, trigger `updated_at`. |
 | 9 | **Simpan dan baca file lokal** | ✅ | Ekspor detail rencana ke `files/exports/*.txt`; layar **File Lokal** untuk membaca isi, membagikan, menyalin ke folder pilihan (SAF), dan menghapus. |
@@ -79,11 +79,14 @@ Dua masalah utama yang diselesaikan:
 - Ajukan bergabung dengan catatan → status `PENDING`.
 - Host menyetujui/menolak; kuota otomatis menjadi `FULL` saat penuh.
 - Peserta dapat membatalkan; host dapat mengeluarkan peserta.
+- Pencarian peserta berdasarkan nama, email, atau catatan pengajuan di detail rencana.
 
 ### Ulasan (CRUDS)
 - Satu ulasan per pengguna per kafe, rating 1–5 + komentar.
 - Rating agregat kafe dihitung ulang otomatis.
 - Layar **Ulasan Saya** untuk mengubah dan menghapus.
+- Pencarian ulasan berdasarkan komentar atau nama pengulas di detail kafe, serta nama kafe
+  atau komentar di layar **Ulasan Saya**.
 
 ### Profil & File Lokal
 - Ubah nama, telepon, bio; unggah foto profil dari galeri (multipart upload).
@@ -200,7 +203,7 @@ npm start                 # server berjalan di http://localhost:3000
 Verifikasi cepat:
 
 ```bash
-npm run smoke-test        # 40 pemeriksaan otomatis seluruh endpoint
+npm run smoke-test        # 45 pemeriksaan otomatis seluruh endpoint
 ```
 
 ### 7.3 Menjalankan aplikasi Android
@@ -256,15 +259,16 @@ Halaman login menyediakan tombol isi otomatis untuk akun Pengguna dan Admin.
 | Jenis | Perintah | Hasil |
 | --- | --- | --- |
 | Unit test klien (validator & Haversine) | `./gradlew testDebugUnitTest` | ✅ lulus |
-| Uji integrasi API (40 pemeriksaan) | `cd backend && npm run smoke-test` | ✅ 40/40 lulus |
+| Uji integrasi API (45 pemeriksaan) | `cd backend && npm run smoke-test` | ✅ 45/45 lulus |
 | Build APK | `./gradlew assembleDebug` | ✅ `BUILD SUCCESSFUL` |
 | Uji manual emulator | Android 37 (Google Play, x86_64) | ✅ seluruh alur utama berjalan |
 
 Cakupan `npm run smoke-test`: health check, login pengguna & admin, rotasi refresh token,
 penolakan token lama, 401 tanpa token, 403 untuk peran yang salah, kafe terdekat terurut,
 pencarian kafe, CRUD kafe, CRUD rencana, pengajuan bergabung, penolakan pengajuan ganda,
-penolakan host bergabung ke rencananya, persetujuan peserta, CRUD ulasan, larangan ulasan
-ganda, statistik admin, CRUD pengguna, dan validasi input.
+penolakan host bergabung ke rencananya, persetujuan peserta, pencarian peserta, CRUD ulasan,
+pencarian ulasan (detail kafe & Ulasan Saya), larangan ulasan ganda, statistik admin, CRUD
+pengguna, dan validasi input.
 
 ---
 
