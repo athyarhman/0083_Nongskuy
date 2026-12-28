@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
@@ -62,6 +63,7 @@ import com.nongskuy.app.ui.components.NongskuyTextField
 import com.nongskuy.app.ui.components.NongskuyTopBar
 import com.nongskuy.app.ui.components.ParticipantItem
 import com.nongskuy.app.ui.components.PrimaryButton
+import com.nongskuy.app.ui.components.SearchField
 import com.nongskuy.app.ui.components.SectionHeader
 import com.nongskuy.app.ui.components.StatusBadge
 import com.nongskuy.app.ui.components.statusLabel
@@ -121,6 +123,7 @@ fun PlanDetailScreen(
             LoadingView(message = state.errorMessage ?: "Rencana tidak ditemukan")
             return@Column
         }
+        val displayedParticipants = state.displayedParticipants
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -369,16 +372,47 @@ fun PlanDetailScreen(
                 SectionHeader(title = "Peserta (${state.participants.size})")
             }
 
-            if (state.participants.isEmpty()) {
+            if (state.participants.isNotEmpty()) {
                 item {
-                    EmptyState(
-                        title = "Belum ada peserta",
-                        message = "Bagikan rencana ini agar pengguna lain dapat mengajukan bergabung.",
-                        actionLabel = null,
-                    )
+                    Column {
+                        SearchField(
+                            value = state.participantQuery,
+                            onValueChange = viewModel::onParticipantQueryChange,
+                            placeholder = "Cari nama, email, atau catatan peserta...",
+                            leadingIcon = Icons.Default.Search,
+                        )
+                        if (state.participantQuery.isNotBlank()) {
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = "${displayedParticipants.size} dari ${state.participants.size} " +
+                                    "peserta cocok",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (displayedParticipants.isEmpty()) {
+                item {
+                    if (state.participantQuery.isNotBlank() && state.participants.isNotEmpty()) {
+                        EmptyState(
+                            title = "Peserta tidak ditemukan",
+                            message = "Tidak ada peserta yang cocok dengan " +
+                                "\"${state.participantQuery}\". Coba kata kunci lain.",
+                            actionLabel = null,
+                        )
+                    } else {
+                        EmptyState(
+                            title = "Belum ada peserta",
+                            message = "Bagikan rencana ini agar pengguna lain dapat mengajukan bergabung.",
+                            actionLabel = null,
+                        )
+                    }
                 }
             } else {
-                items(state.participants, key = { participant -> participant.id }) { participant ->
+                items(displayedParticipants, key = { participant -> participant.id }) { participant ->
                     ParticipantItem(
                         participant = participant,
                         canManage = state.canManage,

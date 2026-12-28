@@ -63,8 +63,12 @@ class PlanRepository(private val api: NongskuyApi) {
     suspend fun updateStatus(id: Long, status: String): ApiResult<HangoutPlan> =
         SafeApiCall.call { api.updatePlanStatus(id, UpdatePlanStatusRequest(status)) }
 
-    suspend fun getParticipants(planId: Long): ApiResult<List<PlanParticipant>> =
-        SafeApiCall.call { api.getParticipants(planId) }
+    suspend fun getParticipants(
+        planId: Long,
+        query: String? = null,
+    ): ApiResult<List<PlanParticipant>> = SafeApiCall.call {
+        api.getParticipants(planId, query?.trim()?.takeIf { it.isNotBlank() })
+    }
 
     suspend fun joinPlan(planId: Long, note: String?): ApiResult<PlanParticipant> =
         SafeApiCall.call {

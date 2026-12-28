@@ -9,8 +9,10 @@ import com.nongskuy.app.data.remote.NongskuyApi
 /** Sumber data ulasan milik pengguna yang sedang login. */
 class ReviewRepository(private val api: NongskuyApi) {
 
-    suspend fun getMyReviews(): ApiResult<List<Review>> =
-        SafeApiCall.call { api.getMyReviews() }
+    suspend fun getMyReviews(query: String? = null): ApiResult<List<Review>> =
+        SafeApiCall.call {
+            api.getMyReviews(query = query?.trim()?.takeIf { it.isNotBlank() })
+        }
 
     suspend fun updateReview(id: Long, rating: Int, comment: String?): ApiResult<Review> =
         SafeApiCall.call {

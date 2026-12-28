@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -43,6 +44,7 @@ import com.nongskuy.app.ui.components.NongskuyTextField
 import com.nongskuy.app.ui.components.NongskuyTopBar
 import com.nongskuy.app.ui.components.RatingSelector
 import com.nongskuy.app.ui.components.RatingStars
+import com.nongskuy.app.ui.components.SearchField
 
 /**
  * Halaman daftar ulasan milik pengguna, dengan aksi ubah dan hapus.
@@ -58,7 +60,11 @@ fun MyReviewsScreen(
     Column(modifier = modifier.fillMaxSize()) {
         NongskuyTopBar(
             title = "Ulasan Saya",
-            subtitle = "${state.reviews.size} ulasan",
+            subtitle = if (state.query.isBlank()) {
+                "${state.reviews.size} ulasan"
+            } else {
+                "${state.displayedReviews.size} dari ${state.reviews.size} ulasan"
+            },
             onBack = onBack,
         )
 
@@ -106,56 +112,89 @@ fun MyReviewsScreen(
                 onAction = viewModel::load,
             )
 
-            else -> LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                items(state.reviews, key = { it.id }) { review ->
-                    Card(
-                        shape = RoundedCornerShape(14.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surface,
-                        ),
+            else -> Column(modifier = Modifier.fillMaxSize()) {
+                Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+                    SearchField(
+                        value = state.query,
+                        onValueChange = viewModel::onQueryChange,
+                        placeholder = "Cari nama kafe atau komentar...",
+                        leadingIcon = Icons.Default.Search,
+                    )
+                    if (state.query.isNotBlank()) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = "${state.displayedReviews.size} dari ${state.reviews.size} " +
+                                "ulasan cocok",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                }
+
+                val displayedReviews = state.displayedReviews
+                if (displayedReviews.isEmpty()) {
+                    EmptyState(
+                        title = "Ulasan tidak ditemukan",
+                        message = "Tidak ada ulasan yang cocok dengan \"${state.query}\". " +
+                            "Coba kata kunci lain.",
+                        icon = Icons.Default.Search,
+                        actionLabel = "Hapus pencarian",
+                        onAction = { viewModel.onQueryChange("") },
+                    )
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        Row(modifier = Modifier.padding(14.dp)) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = review.cafeName ?: "Kafe",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.SemiBold,
-                                )
-                                Spacer(Modifier.height(2.dp))
-                                RatingStars(rating = review.rating.toDouble())
-                                if (!review.comment.isNullOrBlank()) {
-                                    Spacer(Modifier.height(6.dp))
-                                    Text(
-                                        text = review.comment.orEmpty(),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                    )
-                                }
-                                Spacer(Modifier.height(6.dp))
-                                Text(
-                                    text = DateTimeUtils.formatDate(review.createdAt),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Column {
-                                IconButton(onClick = { viewModel.startEdit(review) }) {
-                                    Icon(
-                                        imageVector = Icons.Default.Edit,
-                                        contentDescription = "Ubah ulasan",
-                                        modifier = Modifier.size(20.dp),
-                                    )
-                                }
-                                IconButton(onClick = { viewModel.requestDelete(review) }) {
-                                    Icon(
-                                        imageVector = Icons.Default.Delete,
-                                        contentDescription = "Hapus ulasan",
-                                        modifier = Modifier.size(20.dp),
-                                        tint = MaterialTheme.colorScheme.error,
-                                    )
+                        items(displayedReviews, key = { it.id }) { review ->
+                            Card(
+                                shape = RoundedCornerShape(14.dp),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.surface,
+                                ),
+                            ) {
+                                Row(modifier = Modifier.padding(14.dp)) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = review.cafeName ?: "Kafe",
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                        )
+                                        Spacer(Modifier.height(2.dp))
+                                        RatingStars(rating = review.rating.toDouble())
+                                        if (!review.comment.isNullOrBlank()) {
+                                            Spacer(Modifier.height(6.dp))
+                                            Text(
+                                                text = review.comment.orEmpty(),
+                                                style = MaterialTheme.typography.bodyMedium,
+                                            )
+                                        }
+                                        Spacer(Modifier.height(6.dp))
+                                        Text(
+                                            text = DateTimeUtils.formatDate(review.createdAt),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                    Column {
+                                        IconButton(onClick = { viewModel.startEdit(review) }) {
+                                            Icon(
+                                                imageVector = Icons.Default.Edit,
+                                                contentDescription = "Ubah ulasan",
+                                                modifier = Modifier.size(20.dp),
+                                            )
+                                        }
+                                        IconButton(onClick = { viewModel.requestDelete(review) }) {
+                                            Icon(
+                                                imageVector = Icons.Default.Delete,
+                                                contentDescription = "Hapus ulasan",
+                                                modifier = Modifier.size(20.dp),
+                                                tint = MaterialTheme.colorScheme.error,
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }

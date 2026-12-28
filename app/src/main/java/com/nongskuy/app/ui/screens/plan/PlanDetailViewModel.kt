@@ -8,7 +8,9 @@ import com.nongskuy.app.data.local.LocalFileRepository
 import com.nongskuy.app.data.model.HangoutPlan
 import com.nongskuy.app.data.model.PlanParticipant
 import com.nongskuy.app.data.model.User
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,6 +20,8 @@ import kotlinx.coroutines.launch
 data class PlanDetailUiState(
     val plan: HangoutPlan? = null,
     val participants: List<PlanParticipant> = emptyList(),
+    val participantQuery: String = "",
+    val filteredParticipants: List<PlanParticipant> = emptyList(),
     val canManage: Boolean = false,
     val isLoading: Boolean = true,
     val isActing: Boolean = false,
@@ -36,6 +40,10 @@ data class PlanDetailUiState(
     val canEdit: Boolean get() = isHost || isAdmin
     val myParticipant: PlanParticipant?
         get() = participants.firstOrNull { it.userId == currentUserId }
+
+    /** Peserta yang ditampilkan: hasil pencarian bila kata kunci diisi. */
+    val displayedParticipants: List<PlanParticipant>
+        get() = if (participantQuery.isBlank()) participants else filteredParticipants
 }
 
 /**
@@ -58,6 +66,7 @@ class PlanDetailViewModel : ViewModel() {
     val uiState: StateFlow<PlanDetailUiState> = _uiState.asStateFlow()
 
     private var loadedPlanId: Long = 0
+    private var participantSearchJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -91,13 +100,64 @@ class PlanDetailViewModel : ViewModel() {
             }
 
             _uiState.update {
+                val fullParticipants = participantsResult.getOrNull() ?: it.participants
                 it.copy(
                     isLoading = false,
                     plan = planResult.getOrNull() ?: it.plan,
-                    participants = participantsResult.getOrNull() ?: it.participants,
+                    participants = fullParticipants,
+                    filteredParticipants = if (it.participantQuery.isBlank()) {
+                        fullParticipants
+                    } else {
+                        it.filteredParticipants
+                    },
                     canManage = (participantsResult.getOrNull() != null) &&
                         (planResult.getOrNull()?.isHost == true || it.isAdmin),
                 )
+            }
+
+            // Bila pencarian sedang aktif, segarkan hasilnya setelah data peserta dimuat ulang.
+            if (_uiState.value.participantQuery.isNotBlank()) {
+                searchParticipantsNow()
+            }
+        }
+    }
+
+    /** Mengubah kata kunci pencarian peserta (dijeda 400 ms agar tidak membanjiri server). */
+    fun onParticipantQueryChange(value: String) {
+        _uiState.update { it.copy(participantQuery = value) }
+        participantSearchJob?.cancel()
+        if (value.isBlank()) {
+            _uiState.update { it.copy(filteredParticipants = it.participants) }
+            return
+        }
+        participantSearchJob = viewModelScope.launch {
+            delay(400)
+            searchParticipantsNow()
+        }
+    }
+
+    private suspend fun searchParticipantsNow() {
+        val planId = loadedPlanId
+        val query = _uiState.value.participantQuery.trim()
+        if (planId == 0L || query.isBlank()) {
+            _uiState.update { it.copy(filteredParticipants = it.participants) }
+            return
+        }
+        when (val result = planRepository.getParticipants(planId, query)) {
+            is ApiResult.Success -> _uiState.update {
+                if (it.participantQuery.trim() == query) {
+                    it.copy(filteredParticipants = result.data)
+                } else {
+                    it
+                }
+            }
+
+            is ApiResult.Failure -> _uiState.update {
+                if (it.participantQuery.trim() == query) {
+                    it.copy(errorMessage = result.message, filteredParticipants = emptyList())
+                } else {
+                    it
+                }
             }
         }
     }

@@ -158,7 +158,10 @@ interface NongskuyApi {
     // ================= PESERTA =================
 
     @GET("plans/{id}/participants")
-    suspend fun getParticipants(@Path("id") planId: Long): ApiEnvelope<List<PlanParticipant>>
+    suspend fun getParticipants(
+        @Path("id") planId: Long,
+        @Query("q") query: String? = null,
+    ): ApiEnvelope<List<PlanParticipant>>
 
     @POST("plans/{id}/participants")
     suspend fun joinPlan(
@@ -199,6 +202,7 @@ interface NongskuyApi {
     suspend fun getMyReviews(
         @Query("page") page: Int = 1,
         @Query("limit") limit: Int = 50,
+        @Query("q") query: String? = null,
     ): ApiEnvelope<List<Review>>
 
     @PUT("reviews/{id}")

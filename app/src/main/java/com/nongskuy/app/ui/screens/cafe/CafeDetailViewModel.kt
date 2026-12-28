@@ -6,7 +6,9 @@ import com.nongskuy.app.core.ApiResult
 import com.nongskuy.app.core.AppContainer
 import com.nongskuy.app.data.model.Cafe
 import com.nongskuy.app.data.model.Review
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,6 +18,8 @@ import kotlinx.coroutines.launch
 data class CafeDetailUiState(
     val cafe: Cafe? = null,
     val reviews: List<Review> = emptyList(),
+    val reviewQuery: String = "",
+    val filteredReviews: List<Review> = emptyList(),
     val isLoading: Boolean = true,
     val isSubmitting: Boolean = false,
     val errorMessage: String? = null,
@@ -30,11 +34,15 @@ data class CafeDetailUiState(
     /** Pengguna hanya boleh menulis satu ulasan per kafe. */
     val hasReviewed: Boolean
         get() = currentUserId != 0L && reviews.any { it.userId == currentUserId }
+
+    /** Ulasan yang ditampilkan: hasil pencarian bila kata kunci diisi. */
+    val displayedReviews: List<Review>
+        get() = if (reviewQuery.isBlank()) reviews else filteredReviews
 }
 
 /**
  * ViewModel detail kafe: memuat detail kafe + ulasannya secara paralel,
- * lalu menyediakan aksi tambah dan hapus ulasan.
+ * lalu menyediakan aksi tambah, cari, dan hapus ulasan.
  */
 class CafeDetailViewModel : ViewModel() {
 
@@ -45,6 +53,7 @@ class CafeDetailViewModel : ViewModel() {
     val uiState: StateFlow<CafeDetailUiState> = _uiState.asStateFlow()
 
     private var loadedCafeId: Long = 0
+    private var reviewSearchJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -81,12 +90,58 @@ class CafeDetailViewModel : ViewModel() {
             }
 
             _uiState.update {
+                val fullReviews = reviewsResult.getOrNull() ?: it.reviews
                 it.copy(
                     isLoading = false,
                     cafe = cafeResult.getOrNull() ?: it.cafe,
-                    reviews = reviewsResult.getOrNull() ?: it.reviews,
+                    reviews = fullReviews,
+                    filteredReviews = if (it.reviewQuery.isBlank()) fullReviews else it.filteredReviews,
                     errorMessage = (reviewsResult as? ApiResult.Failure)?.message,
                 )
+            }
+
+            // Bila pencarian sedang aktif, segarkan hasilnya setelah ulasan dimuat ulang.
+            if (_uiState.value.reviewQuery.isNotBlank()) {
+                searchReviewsNow(cafeId)
+            }
+        }
+    }
+
+    /** Mengubah kata kunci pencarian ulasan (dijeda 400 ms agar tidak membanjiri server). */
+    fun onReviewQueryChange(value: String) {
+        _uiState.update { it.copy(reviewQuery = value) }
+        reviewSearchJob?.cancel()
+        if (value.isBlank()) {
+            _uiState.update { it.copy(filteredReviews = it.reviews) }
+            return
+        }
+        reviewSearchJob = viewModelScope.launch {
+            delay(400)
+            searchReviewsNow(loadedCafeId)
+        }
+    }
+
+    private suspend fun searchReviewsNow(cafeId: Long) {
+        val query = _uiState.value.reviewQuery.trim()
+        if (cafeId == 0L || query.isBlank()) {
+            _uiState.update { it.copy(filteredReviews = it.reviews) }
+            return
+        }
+        when (val result = cafeRepository.getReviews(cafeId, query)) {
+            is ApiResult.Success -> _uiState.update {
+                if (it.reviewQuery.trim() == query) {
+                    it.copy(filteredReviews = result.data)
+                } else {
+                    it
+                }
+            }
+
+            is ApiResult.Failure -> _uiState.update {
+                if (it.reviewQuery.trim() == query) {
+                    it.copy(errorMessage = result.message, filteredReviews = emptyList())
+                } else {
+                    it
+                }
             }
         }
     }
@@ -145,6 +200,9 @@ class CafeDetailViewModel : ViewModel() {
                             isDeleting = false,
                             infoMessage = "Ulasan dihapus",
                             reviews = it.reviews.filterNot { review -> review.id == reviewId },
+                            filteredReviews = it.filteredReviews.filterNot { review ->
+                                review.id == reviewId
+                            },
                         )
                     }
                     load(cafeId, force = true)

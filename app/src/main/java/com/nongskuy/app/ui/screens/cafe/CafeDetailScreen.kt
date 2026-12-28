@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -52,6 +53,7 @@ import com.nongskuy.app.ui.components.NongskuyTopBar
 import com.nongskuy.app.ui.components.PrimaryButton
 import com.nongskuy.app.ui.components.RatingSelector
 import com.nongskuy.app.ui.components.RatingStars
+import com.nongskuy.app.ui.components.SearchField
 import com.nongskuy.app.ui.components.SectionHeader
 import com.nongskuy.app.ui.components.UserAvatar
 
@@ -97,6 +99,7 @@ fun CafeDetailScreen(
             LoadingView(message = state.errorMessage ?: "Kafe tidak ditemukan")
             return@Column
         }
+        val displayedReviews = state.displayedReviews
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -230,16 +233,43 @@ fun CafeDetailScreen(
                 }
             }
 
-            if (state.reviews.isEmpty()) {
+            if (state.reviews.isNotEmpty()) {
+                item {
+                    Column {
+                        SearchField(
+                            value = state.reviewQuery,
+                            onValueChange = viewModel::onReviewQueryChange,
+                            placeholder = "Cari komentar atau nama pengulas...",
+                            leadingIcon = Icons.Default.Search,
+                        )
+                        if (state.reviewQuery.isNotBlank()) {
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = "${displayedReviews.size} dari ${state.reviews.size} " +
+                                    "ulasan cocok",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (displayedReviews.isEmpty()) {
                 item {
                     Text(
-                        text = "Belum ada ulasan. Jadilah yang pertama memberi penilaian.",
+                        text = if (state.reviewQuery.isNotBlank() && state.reviews.isNotEmpty()) {
+                            "Tidak ada ulasan yang cocok dengan \"${state.reviewQuery}\". " +
+                                "Coba kata kunci lain."
+                        } else {
+                            "Belum ada ulasan. Jadilah yang pertama memberi penilaian."
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             } else {
-                items(state.reviews, key = { review -> review.id }) { review ->
+                items(displayedReviews, key = { review -> review.id }) { review ->
                     ReviewCard(
                         review = review,
                         canDelete = review.userId == state.currentUserId || state.isAdmin,
