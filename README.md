@@ -294,15 +294,37 @@ ke REST API dan PostgreSQL yang berjalan lokal.
 Sesuai ketentuan pedoman: *“Wajib ada update progress setiap minggu minimal 1 progress ke
 dalam github yang dicantumkan ke dalam .readme dan wajib commit.”*
 
-Rekap tahapan pengerjaan beserta commit terkait:
+Berikut rincian pengembangan proyek Nongskuy tiap minggu berdasarkan riwayat commit:
 
-| Minggu | Tanggal | Progres | Commit terkait |
-| --- | --- | --- | --- |
-| 1 | 2026-11-25 | Analisis kebutuhan (SRS, ERD, kontrak REST API) dan setup proyek Compose (Gradle, tema Material 3, struktur paket) | `tambah SRS aplikasi nongskuy` |
-| 2 | 2026-11-30 | Backend: skema PostgreSQL, seed data kafe Yogyakarta, registrasi & login dengan JWT + refresh token | `bikin schema database 6 tabel + constraint & index` |
-| 3 | 2026-12-07 | Backend: endpoint kafe, rencana nongkrong, ulasan, pengguna, statistik, server Express + smoke test; klien: model data, Retrofit, SessionManager, refresh token otomatis | `tambah endpoint kafe (search + kafe terdekat)` |
-| 4 | 2026-12-14 | Klien: repository, navigasi & login/registrasi, beranda LBS, daftar & detail kafe + ulasan, rencana nongkrong + peserta, profil & file lokal | `bikin halaman beranda + kafe terdekat (LBS)` |
-| 5 | 2026-12-21 | Klien: dasbor admin, unit test, perbaikan UI, README & log progres, screenshot, perbaikan koneksi adb reverse, pemisahan backend ke repositori 0083_API_Nongskuy | `tambah README + log progres mingguan` |
+📅 **Minggu 1 (25 – 29 November 2026)**
+
+- **Perencanaan & Analisis Kebutuhan** (`72c494c`, `408ad38`, `0f2e990`, `80a6700`, `7cfcc9e`): Inisialisasi repositori beserta `.gitignore`, penyusunan SRS aplikasi Nongskuy, rancangan basis data (ERD 6 tabel), dokumentasi REST API, serta panduan demo dan antisipasi pertanyaan penguji.
+- **Setup Proyek Android** (`ac664f8`, `9e220b3`, `86a51b9`, `4c3132f`, `d478143`): Konfigurasi Gradle, dependency, dan plugin serialization; manifest dengan izin lokasi & internet; tema Material 3 palet hijau kopi; ikon launcher dan aturan backup; serta gradle wrapper dan `gradle.properties`.
+
+📅 **Minggu 2 (30 November – 6 Desember 2026)**
+
+- **Setup Backend & Fondasi** (`61ce8fe`, `272cadd`, `696a211`, `7946d3f`, `e24f642`): Setup proyek Node.js + `.env.example`, konfigurasi aplikasi dan koneksi PostgreSQL, utilities response/error/validator input, model untuk mapping response JSON, serta middleware upload file dan error handler.
+- **Basis Data & Seed** (`1e61e58`, `715f885`, `1cc69a8`): Skema database 6 tabel beserta constraint dan index, script setup database, serta data seed kafe Yogyakarta, rencana nongkrong, dan ulasan.
+- **Autentikasi & Otorisasi** (`2d38d4e`, `561a6fe`, `8c1ff64`, `662a128`): Utilitas JWT, hash password, dan perhitungan jarak Haversine; middleware auth JWT dan role; service auth untuk sesi & rotasi refresh token; serta endpoint register, login, refresh, logout, dan profil.
+
+📅 **Minggu 3 (7 – 13 Desember 2026)**
+
+- **Endpoint Backend** (`9a3295f`, `390c297`, `9f94128`, `63d4c20`, `1797982`): Endpoint kafe (pencarian + kafe terdekat), rencana nongkrong + peserta, ulasan kafe, manajemen user khusus admin, dan statistik untuk dashboard admin.
+- **Server & Pengujian Backend** (`eda1cce`, `53fc971`, `2753686`): Setup server Express dan pendaftaran semua route, script smoke test 40 pengecekan endpoint, serta package-lock backend.
+- **Fondasi Klien Android** (`c7c4d30`, `fbae19c`, `bb285e9`, `99ee671`): Model data dan envelope response API, `ApiResult` dan pembungkus API call, penyimpanan sesi login dengan DataStore, serta API client Retrofit dengan auto refresh token.
+
+📅 **Minggu 4 (14 – 20 Desember 2026)**
+
+- **Repository & Utilitas Klien** (`ba9dd69`, `0188726`): Repository auth, kafe, rencana, ulasan, dan user; location provider, validator, dan utils pendukung.
+- **Komponen UI & Navigasi** (`f1a3afd`, `bf361d2`): Komponen Compose yang reusable, setup navigasi Navigation Compose dan bottom bar sesuai role.
+- **Alur Autentikasi** (`3cba017`, `7a8642d`): Layar login & register dengan validasi, serta `MainActivity` dan alur awal sesuai sesi.
+- **Fitur Utama Klien** (`5af5ad5`, `ef0bcc9`, `50360a2`, `ebac924`, `7e4da5d`, `bbd111b`): Halaman beranda + kafe terdekat (LBS), layar list/detail/form kafe, layar ulasan saya, layar rencana nongkrong + kelola peserta, penyimpanan & pembacaan file lokal, serta layar profil, edit profil, dan file lokal.
+
+📅 **Minggu 5 (21 – 28 Desember 2026)**
+
+- **Dasbor Admin & Penyempurnaan** (`23ff6b2`, `5f48947`, `0bb639f`): Dashboard admin + manajemen user, unit test validator & perhitungan jarak, serta perubahan label status ke bahasa Indonesia dan perapian layout list.
+- **Dokumentasi & Aset** (`b3b26f3`, `00e1e09`, `06b4b63`, `31d2d2f`, `aa3a863`, `821b7f2`): README + log progres mingguan, update README & panduan demo (catatan emulator), 11 screenshot aplikasi, ignore folder sesi Kotlin, catatan tanggal di log progres, dan perapian struktur README.
+- **Perbaikan & Pemisahan Backend** (`19b24bf`, `2b26494`, `9d919d8`): Koneksi aplikasi ke backend via adb reverse otomatis, perbaikan crash dashboard admin karena key LazyColumn dobel, dan pemisahan backend ke repositori `0083_API_Nongskuy`.
 
 ---
 
