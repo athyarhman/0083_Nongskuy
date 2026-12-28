@@ -327,8 +327,9 @@ Berikut rincian pengembangan proyek Nongskuy tiap minggu berdasarkan riwayat com
 📅 **Minggu 5 (21 – 28 Desember 2026)**
 
 - **Dasbor Admin & Penyempurnaan** (`23ff6b2`, `5f48947`, `0bb639f`): Dashboard admin + manajemen user, unit test validator & perhitungan jarak, serta perubahan label status ke bahasa Indonesia dan perapian layout list.
-- **Dokumentasi & Aset** (`b3b26f3`, `00e1e09`, `06b4b63`, `31d2d2f`, `aa3a863`, `821b7f2`): README + log progres mingguan, update README & panduan demo (catatan emulator), 11 screenshot aplikasi, ignore folder sesi Kotlin, catatan tanggal di log progres, dan perapian struktur README.
+- **Dokumentasi & Aset** (`b3b26f3`, `00e1e09`, `06b4b63`, `31d2d2f`, `aa3a863`, `821b7f2`, `c5f5531`): README + log progres mingguan, update README & panduan demo (catatan emulator), 11 screenshot aplikasi, ignore folder sesi Kotlin, catatan tanggal di log progres, perapian struktur README, dan rincian progres tiap minggu.
 - **Perbaikan & Pemisahan Backend** (`19b24bf`, `2b26494`, `9d919d8`): Koneksi aplikasi ke backend via adb reverse otomatis, perbaikan crash dashboard admin karena key LazyColumn dobel, dan pemisahan backend ke repositori `0083_API_Nongskuy`.
+- **Pencarian Peserta & Ulasan** (`9cace38`, `979037a`): Pencarian peserta di detail rencana (nama/email/catatan), pencarian ulasan di detail kafe & Ulasan Saya, penambahan endpoint pencarian peserta dan `/reviews/me` di repositori `0083_API_Nongskuy`, serta pembaruan dokumentasi API, SRS, dan smoke test (45 pemeriksaan).
 
 ---
 
